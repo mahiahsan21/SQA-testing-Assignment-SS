@@ -1,0 +1,61 @@
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjljYmUxYjU4LTllYjEtNGI1Yy1iZmYwLWNmYmEyMDJhMDQyNiIsInVzZXJuYW1lIjoic2FraWIiLCJlbWFpbCI6InNha2liQGdtYWlsLmNvbSIsImlhdCI6MTc3NTQ2MjY3NiwiZXhwIjoxNzc1NTQ5MDc2fQ.GC-A04kBclRPpFncYzMfxKY0VZzJ-6KRv99xmHqDc6ceyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjljYmUxYjU4LTllYjEtNGI1Yy1iZmYwLWNmYmEyMDJhMDQyNiIsInVzZXJuYW1lIjoic2FraWIiLCJlbWFpbCI6InNha2liQGdtYWlsLmNvbSIsImlhdCI6MTc3NTQ2MjY3NiwiZXhwIjoxNzc1NTQ5MDc2fQ.GC-A04kBclRPpFncYzMfxKY0VZzJ-6KRv99xmHqDc6c
+
+BUG-01-PATCH /users/profile allows duplicate username update
+--> {
+  "username": "mahi",
+  "email": "mahi@gmail.com",
+  "password": "123456"
+}
+{
+  "username": "sakib",
+  "email": "sakib@gmail.com",
+  "password": "123456"
+}
+exchange token but still 200 happen not 409 username already taken
+////////
+Bug-2-teams _missing_teamsname
+Status code is -400 | AssertionError: expected response to have status code 400 but got 201
+////
+bug-3- Team_no_token
+Status code is -401 | AssertionError: expected response to have status code 401 but got 404
+///
+BUG-04 — Unknown Team ID Returns 200
+
+Status code is -404 | AssertionError: expected response to have status code 404 but got 200
+/////
+Bug-04
+Team_wrong_userid:Target user not found, Status 404 | AssertionError: expected response to have status code 400 but got 200
+
+bug-06-unknowned user failed in during login
+failed
+Status should be 404 | AssertionError: expected response to have status code 404 but got 200
+failed
+Correct error message | AssertionError: expected undefined to deeply equal 'User not found'
+bug-7:user_profile_dup_email ---failed
+Email taken by another user | AssertionError: expected response to have status code 409 but got 404
+failed
+Correct error message | AssertionError: expected 'User not found' to deeply equal 'Email already in use'
+/////
+bug-8 user_profile_dup_username
+Username taken by another user | AssertionError: expected response to have status code 409 but got 200
+failed
+Correct error message | AssertionError: expected undefined to deeply equal 'Username already taken'
+///////
+bug-9 DELETE /teams/:id/members/:userId removes non-member and returns 200 instead of 404
+404 User is not a member of this team
+200 OK
+////
+bug-10:PATCH /issues/:id/issues is not open
+Issue not open - 400 | AssertionError: expected response to have status code 400 but got 200
+failed
+Correct error | AssertionError: expected undefined to deeply equal 'Only open issues can be started'
+
+bug-11 -PATCH /issues/:id/submit Issue is not `in_progress` (resoled issues also submitted )
+bug-12: PATCH /issues/:id/accept-issues not resolved
+Status is - 400 | AssertionError: expected response to have status code 400 but got 200
+failed
+Correct error | AssertionError: expected undefined to deeply equal 'Only resolved issues can be accepted
+bug-13-POST /issues/:issueId/comments -Issue is -closed
+Status success-400 | AssertionError: expected response to have status code 400 but got 201
+failed
+The error message | AssertionError: expected undefined to deeply equal 'Cannot comment on closed issues
